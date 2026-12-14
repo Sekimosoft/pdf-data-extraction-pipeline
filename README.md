@@ -1,5 +1,15 @@
 # PDF Invoice Extraction Pipeline
 
+### English walkthrough
+
+[Open the sample](https://pdf-extraction-web.onrender.com/) · Real text extraction · Synthetic invoices only. No OCR or scanned documents.
+
+1. Download the sample PDF.
+2. Upload it and select Extract data.
+3. Check the USD total and export JSON or CSV.
+
+Use fictional data only. On a cold start, wait for the service to wake up and retry once. No sign-up required.
+
 **Extract text from text-based PDFs — and structured invoice fields from supported demo templates.**
 
 Upload a PDF → extract text → if the document matches a supported invoice template, return validated JSON/CSV. Other text PDFs receive a clear text preview instead of a misleading failure.

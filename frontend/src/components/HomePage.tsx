@@ -60,6 +60,14 @@ export function HomePage() {
             {t.description}
           </p>
         </header>
+        {locale === "en" && (
+          <aside className="demoGuide" aria-label="Sample instructions">
+            <strong>Real text extraction · Synthetic invoices only. No OCR or scanned documents.</strong>
+            <p>Try it in 3 steps · No sign-up required</p>
+            <ol><li>Download the sample PDF.</li><li>Upload it and select Extract data.</li><li>Check the USD total and export JSON or CSV.</li></ol>
+            <div role="status">{loading ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only."}</div>
+          </aside>
+        )}
 
         <div
           style={{
@@ -99,7 +107,9 @@ export function HomePage() {
         <div style={{ display: "grid", gap: "1.5rem", minWidth: 0, maxWidth: "100%" }}>
           <section style={layout.card}>
             <h2 style={{ margin: "0 0 1rem", fontSize: "1.125rem" }}>{t.sectionUpload}</h2>
-            <UploadForm onResult={handleResult} onError={setError} onLoading={setLoading} />
+            <fieldset disabled={loading} style={{ margin: 0, padding: 0, border: 0, minWidth: 0 }}>
+            <UploadForm onResult={handleResult} onError={(message) => { setResponse(null); setError(message); }} onLoading={setLoading} />
+            </fieldset>
             {loading && (
               <p style={{ color: colors.muted, marginTop: "1rem", marginBottom: 0 }} role="status">
                 {t.extracting}
@@ -119,6 +129,14 @@ export function HomePage() {
           )}
         </div>
 
+        {locale === "en" && (
+          <nav className="demoLinks" aria-label="Project resources">
+            <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
+            <a href="https://github.com/Sekimosoft/pdf-data-extraction-pipeline">GitHub</a>
+            <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
+            <a href="https://sekimosoft.com/contact">Discuss Your Project</a>
+          </nav>
+        )}
         <footer style={{ marginTop: "2.5rem", color: colors.muted, fontSize: "0.875rem", ...wrapText }}>
           {t.footer}
         </footer>

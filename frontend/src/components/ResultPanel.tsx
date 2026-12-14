@@ -137,6 +137,9 @@ export function ResultPanel({ response }: Props) {
       >
         {fields.map(({ key, label }) => {
           let value = data[key];
+          if (locale === "en" && data.currency === "USD" && ["subtotal", "tax", "total"].includes(key) && typeof value === "number") {
+            value = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+          }
           if (key === "validationState") {
             value = validationStateLabel(locale, String(value));
           }

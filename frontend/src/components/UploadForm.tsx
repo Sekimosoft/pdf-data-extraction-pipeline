@@ -100,7 +100,7 @@ export function UploadForm({ onResult, onError, onLoading }: Props) {
           type="file"
           accept="application/pdf,.pdf"
           style={{ display: "none" }}
-          onChange={(e) => handleFile(e.target.files?.[0] ?? null)}
+          onChange={(e) => { handleFile(e.target.files?.[0] ?? null); e.target.value = ""; }}
         />
       </div>
 
