@@ -14,7 +14,17 @@ class ValidationIssue(BaseModel):
     severity: Literal["error", "warning"] = "error"
 
 
+class InvoiceLine(BaseModel):
+    description: str
+    quantity: float
+    unitPrice: float
+    amount: float
+
+
 class ExtractedDocument(BaseModel):
+    items: list[InvoiceLine] = Field(default_factory=list)
+    taxRate: float | None = None
+    sourceText: str = ""
     documentType: str | None = None
     invoiceNumber: str | None = None
     issueDate: str | None = None

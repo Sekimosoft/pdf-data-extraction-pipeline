@@ -4,9 +4,11 @@
 
 [Open the sample](https://pdf-extraction-web.onrender.com/) · Real text extraction · Synthetic invoices only. No OCR or scanned documents.
 
-1. Download the sample PDF.
-2. Upload it and select Extract data.
-3. Check the USD total and export JSON or CSV.
+1. Choose **Try 2 sample PDFs** or select multiple fictional PDFs. The browser sends each to FastAPI for real text extraction.
+2. Open Harbor Works. Its printed USD 335 total deliberately conflicts with the 300 subtotal and 30 tax. Check the extracted text, correct the total to 330 and mark reviewed.
+3. Reload, search by vendor or item, filter by review status, and export CSV or JSON. CSV repeats header amounts per line. Sum line amounts or group by ID to avoid double-counting. Use **Delete** on an open record to remove it.
+
+Use labeled invoices like [Cedar](frontend/public/Cedar.pdf). A line contains description, quantity, unit price and amount in that order, separated by whitespace or pipes. Checks assume nonnegative amounts, a single stated tax rate on the subtotal, and up to two decimal places. Verify against the original before relying on any figure. Unsupported text layouts can yield incomplete records or text previews. The classic single-file and Japanese workflows remain available.
 
 Use fictional data only. On a cold start, wait for the service to wake up and retry once. No sign-up required.
 
@@ -16,7 +18,7 @@ Upload a PDF → extract text → if the document matches a supported invoice te
 
 **Live Demo:** https://pdf-extraction-web.onrender.com  
 **API (live):** https://pdf-extraction-api-9bub.onrender.com  
-**Status:** v1.1.0 — Public, CI green, Live Demo Active
+**Status:** v2 · Browser-local invoice workspace
 
 > **Note:** Render issued a different backend hostname than the service name. See [environment-notes](../../docs/handover/environment-notes.md) before changing env vars.
 
@@ -76,7 +78,7 @@ Upload PDF → Validate → Text extract (pdfplumber) → Suitability check
 
 ---
 
-## Supported document scope (V1.1)
+## Supported document scope
 
 | Supported | Not supported |
 |---|---|
@@ -97,7 +99,7 @@ Upload PDF → Validate → Text extract (pdfplumber) → Suitability check
 | Frontend | Next.js 15, TypeScript, React 19 |
 | Backend | FastAPI, Python 3.12, Pydantic v2 |
 | PDF | pdfplumber |
-| Storage | None — in-memory only |
+| Storage | IndexedDB in the current browser profile for the batch workspace |
 | AI / OCR | None |
 
 ---
@@ -117,7 +119,7 @@ Upload PDF → Validate → Text extract (pdfplumber) → Suitability check
 ## Security and privacy
 
 - Demo only — do not upload real customer documents
-- No persistent storage — PDFs processed in memory and discarded
+- The API removes temporary PDF files after extraction. The browser retains extracted records, corrections and text excerpts until deleted or browser storage is cleared. No cross-device sync.
 - Max 5 MB, MIME/extension validation
 
 ---

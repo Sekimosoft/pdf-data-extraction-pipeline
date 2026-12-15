@@ -7,6 +7,9 @@ export type ValidationIssue = {
 };
 
 export type ExtractedDocument = {
+  items?: {description:string; quantity:number; unitPrice:number; amount:number}[];
+  taxRate?: number | null;
+  sourceText?: string;
   documentType: string | null;
   invoiceNumber: string | null;
   issueDate: string | null;

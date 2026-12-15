@@ -1,5 +1,6 @@
 "use client";
 
+import { Workspace } from "./Workspace";
 import { useState } from "react";
 import { UploadForm } from "@/components/UploadForm";
 import { ResultPanel } from "@/components/ResultPanel";
@@ -13,6 +14,7 @@ export function HomePage() {
   const { locale } = useLocale();
   const t = getMessages(locale);
   const [response, setResponse] = useState<ExtractResponse | null>(null);
+  const [classic, setClassic] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -60,6 +62,12 @@ export function HomePage() {
             {t.description}
           </p>
         </header>
+        {locale === "en" && <div className="switcher">
+          <button aria-pressed={!classic} onClick={()=>setClassic(false)}>Batch workspace</button>
+          <button aria-pressed={classic} onClick={()=>setClassic(true)}>Single PDF · Classic</button>
+        </div>}
+        <div hidden={locale !== "en" || classic}><Workspace /></div>
+        <div hidden={locale === "en" && !classic}>
         {locale === "en" && (
           <aside className="demoGuide" aria-label="Sample instructions">
             <strong>Real text extraction · Synthetic invoices only. No OCR or scanned documents.</strong>
@@ -129,6 +137,7 @@ export function HomePage() {
           )}
         </div>
 
+        </div>
         {locale === "en" && (
           <nav className="demoLinks" aria-label="Project resources">
             <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>

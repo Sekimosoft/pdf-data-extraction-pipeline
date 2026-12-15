@@ -116,6 +116,21 @@ def validate_extraction(parsed: dict[str, Any], locale: Locale = "en") -> tuple[
             ValidationIssue(field="_document", message=_msg(locale, "low_confidence"), severity="warning")
         )
 
+    from decimal import Decimal, ROUND_HALF_UP
+
+    def cents(value):
+        return Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+
+    rows = parsed.get("items", [])
+    for i, row in enumerate(rows):
+        if cents(Decimal(str(row["quantity"])) * Decimal(str(row["unitPrice"]))) != cents(row["amount"]):
+            issues.append(ValidationIssue(field=f"items.{i}", message="Quantity × unit price differs from amount"))
+    if rows and subtotal is not None and sum(cents(r["amount"]) for r in rows) != cents(subtotal):
+        issues.append(ValidationIssue(field="subtotal", message="Line amounts differ from subtotal"))
+    if parsed.get("taxRate") is not None and subtotal is not None and tax is not None:
+        if cents(cents(subtotal) * Decimal(str(parsed["taxRate"])) / 100) != cents(tax):
+            issues.append(ValidationIssue(field="tax", message="Tax differs from stated rate"))
+
     has_error = any(i.severity == "error" for i in issues)
     has_warning = any(i.severity == "warning" for i in issues)
     if has_error:
@@ -126,6 +141,7 @@ def validate_extraction(parsed: dict[str, Any], locale: Locale = "en") -> tuple[
         state = "valid"
 
     document = ExtractedDocument(
+        items=rows, sourceText=parsed.get("sourceText", ""), taxRate=parsed.get("taxRate"),
         documentType=parsed.get("documentType"),
         invoiceNumber=parsed.get("invoiceNumber"),
         issueDate=parsed.get("issueDate"),

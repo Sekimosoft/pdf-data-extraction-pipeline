@@ -67,7 +67,7 @@ export function ResultPanel({ response }: Props) {
   const data = response.data;
   if (!data) return null;
 
-  const fields: { key: keyof typeof data; label: string }[] = [
+  const fields: { key: Exclude<keyof typeof data, "items">; label: string }[] = [
     { key: "documentType", label: t.documentType },
     { key: "invoiceNumber", label: t.invoiceNumber },
     { key: "issueDate", label: t.issueDate },
