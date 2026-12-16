@@ -1,11 +1,13 @@
 "use client";
 
+import {useLocale} from "@/lib/locale-context";
 import {useCopy} from "@/lib/workspace-ja";
 import { useEffect, useState } from "react";
 import { extractPdf } from "@/lib/api";
 import { checks, columns, convert, Invoice, keys, labels, ledger, lineLabels, serialize, status } from "@/lib/ledger";
 
 export function Workspace(){
+  const {locale}=useLocale();
   const tr=useCopy();
   const [rows,setRows]=useState<Invoice[]>([]);
   const [draft,setDraft]=useState<Invoice|null>(null);
@@ -32,7 +34,7 @@ export function Workspace(){
         if((await ledger()).some(r=>r.fingerprint===fingerprint)){
           messages.push(name+" · Already imported");continue;
         }
-        const result=await extractPdf(file,"en");
+        const result=await extractPdf(file,locale);
         if(!result.data) throw Error(result.textPreview?"Text preview · "+result.textPreview.textPreview:result.validationIssues[0]?.message||"Unsupported PDF");
         const record=convert(name,result.data);
         record.fingerprint=fingerprint;

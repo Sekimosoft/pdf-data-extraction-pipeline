@@ -141,7 +141,13 @@ const messages: Record<string,string> = {
   "Sales": "営業",
   "Succeeded": "成功",
   "Copy": "コピー",
-  "Already imported": "取込済み"
+  "Already imported": "取込済み",
+  "Unable to read PDF file": "PDFを読み取れません。ファイルをご確認ください。",
+  "Request failed": "抽出処理に失敗しました。再試行してください。",
+  "Only PDF files are supported": "PDFファイルを選択してください。",
+  "Invalid file type — PDF required": "PDF以外の形式は読み込めません。",
+  "Empty file": "空のファイルは読み込めません。",
+  "Sample PDF not found": "サンプルPDFが見つかりません。"
 };
 export function translate(text:string):string{
  const key=text.trim().replace(/\s+/g," ");
@@ -149,6 +155,8 @@ export function translate(text:string):string{
  if(/^Line \d+: check description/.test(key))return key.split(":")[0].replace("Line ","")+"行目：品目と数量×単価をご確認ください。";
  if(key.startsWith("Missing or invalid:"))return key.replace("Missing or invalid:", "未入力または無効：");
  if(key.endsWith(" must be numeric"))return key.replace(" must be numeric","は数値で入力してください");
+ if(/^PDF exceeds \d+ page limit$/.test(key))return "PDFのページ数が上限の"+key.split(" ")[2]+"ページを超えています。";
+ if(/^File exceeds \d+ MB limit$/.test(key))return "容量が上限の"+key.split(" ")[2]+"MBを超えています。";
  if(key==="Text preview")return "テキストプレビュー";
  if(key==="Failed to fetch"||key==="Network Error")return "通信できませんでした。接続を確認して再試行してください。";
  if(key==="Unknown error")return "予期しないエラーが発生しました。";
