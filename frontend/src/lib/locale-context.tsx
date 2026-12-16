@@ -17,7 +17,8 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const lang=new URLSearchParams(location.search).get("lang");
+    const stored=lang==="ja"||lang==="en"?lang:localStorage.getItem(STORAGE_KEY);
     if (stored === "en" || stored === "ja") {
       setLocaleState(stored);
     }
@@ -26,12 +27,15 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
 
   const setLocale = (next: Locale) => {
     setLocaleState(next);
+    const url=new URL(window.location.href); url.searchParams.set("lang",next); window.history.replaceState(window.history.state,"",url);
     localStorage.setItem(STORAGE_KEY, next);
   };
 
+  useEffect(()=>{document.documentElement.lang=locale},[locale]);
   if (!ready) {
     return null;
   }
+
 
   return (
     <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>

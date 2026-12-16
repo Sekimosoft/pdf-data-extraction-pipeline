@@ -1,5 +1,6 @@
 "use client";
 
+import {useCopy} from "@/lib/workspace-ja";
 import { Workspace } from "./Workspace";
 import { useState } from "react";
 import { UploadForm } from "@/components/UploadForm";
@@ -11,6 +12,7 @@ import type { ExtractResponse } from "@/lib/api";
 import { colors, layout, wrapText } from "@/lib/theme";
 
 export function HomePage() {
+  const tr=useCopy();
   const { locale } = useLocale();
   const t = getMessages(locale);
   const [response, setResponse] = useState<ExtractResponse | null>(null);
@@ -62,18 +64,18 @@ export function HomePage() {
             {t.description}
           </p>
         </header>
-        {locale === "en" && <div className="switcher">
-          <button aria-pressed={!classic} onClick={()=>setClassic(false)}>Batch workspace</button>
-          <button aria-pressed={classic} onClick={()=>setClassic(true)}>Single PDF · Classic</button>
+        {<div className="switcher">
+          <button aria-pressed={!classic} onClick={()=>setClassic(false)}>{tr("Batch workspace")}</button>
+          <button aria-pressed={classic} onClick={()=>setClassic(true)}>{tr("Single PDF · Classic")}</button>
         </div>}
-        <div hidden={locale !== "en" || classic}><Workspace /></div>
-        <div hidden={locale === "en" && !classic}>
-        {locale === "en" && (
-          <aside className="demoGuide" aria-label="Sample instructions">
-            <strong>Real text extraction · Synthetic invoices only. No OCR or scanned documents.</strong>
-            <p>Try it in 3 steps · No sign-up required</p>
-            <ol><li>Download the sample PDF.</li><li>Upload it and select Extract data.</li><li>Check the USD total and export JSON or CSV.</li></ol>
-            <div role="status">{loading ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only."}</div>
+        <div hidden={classic}><Workspace /></div>
+        <div hidden={!classic}>
+        {(
+          <aside className="demoGuide" aria-label={tr("Sample instructions")}>
+            <strong>{tr("Real text extraction · Synthetic invoices only. No OCR or scanned documents.")}</strong>
+            <p>{tr("Try it in 3 steps · No sign-up required")}</p>
+            <ol><li>{tr("Download the sample PDF.")}</li><li>{tr("Upload it and select Extract data.")}</li><li>{tr("Check the USD total and export JSON or CSV.")}</li></ol>
+            <div role="status">{tr(loading ? "Working… The sample service may take a minute to start." : error ? "If the service is starting, wait a moment and retry." : "Use fictional data only.")}</div>
           </aside>
         )}
 
@@ -125,7 +127,7 @@ export function HomePage() {
             )}
             {error && (
               <p style={{ color: colors.danger, marginTop: "1rem", marginBottom: 0, ...wrapText }} role="alert">
-                {error}
+                {tr(error)}
               </p>
             )}
           </section>
@@ -138,12 +140,12 @@ export function HomePage() {
         </div>
 
         </div>
-        {locale === "en" && (
-          <nav className="demoLinks" aria-label="Project resources">
-            <span>Technology Stack · Next.js, TypeScript, Python, FastAPI</span>
+        {(
+          <nav className="demoLinks" aria-label={tr("Project resources")}>
+            <span>{tr("Technology Stack · Next.js, TypeScript, Python, FastAPI")}</span>
             <a href="https://github.com/Sekimosoft/pdf-data-extraction-pipeline">GitHub</a>
-            <a href="https://sekimosoft.com/">Back to Sekimosoft</a>
-            <a href="https://sekimosoft.com/contact/project">Discuss Your Project</a>
+            <a href={locale==="ja"?"https://sekimosoft.com/ja":"https://sekimosoft.com/"}>{tr("Back to Sekimosoft")}</a>
+            <a href={locale==="ja"?"https://sekimosoft.com/ja/contact/project":"https://sekimosoft.com/contact/project"}>{tr("Discuss Your Project")}</a>
           </nav>
         )}
         <footer style={{ marginTop: "2.5rem", color: colors.muted, fontSize: "0.875rem", ...wrapText }}>
