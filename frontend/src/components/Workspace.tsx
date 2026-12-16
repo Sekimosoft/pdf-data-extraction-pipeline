@@ -40,7 +40,7 @@ export function Workspace(){
         record.fingerprint=fingerprint;
         setRows(await ledger(record));
         messages.push(name+" · "+status(record));
-      }catch(err){messages.push(name+" · "+(err instanceof Error?err.message:"Import failed"))}
+      }catch(err){messages.push(name+" · "+(err instanceof DOMException?"Storage error. Changes were not saved.":err instanceof Error?err.message:"Import failed"))}
       finally{setNotes([...messages])}
     }
     setBusy("");
